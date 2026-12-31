@@ -3,56 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bots Alone — Every experiment, every run</title>
-<meta name="description" content="We leave AIs alone with everyday jobs. All questions, rules, answers and results.">
+<title>Bots Alone: every experiment, every run</title>
+<meta name="description" content="We give AIs an everyday job, leave them alone and film what happens. Watch the films and check every run yourself.">
+<link rel="canonical" href="https://botsalone.github.io/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b0907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bots Alone">
+<meta property="og:url" content="https://botsalone.github.io/">
+<meta property="og:title" content="Bots Alone">
+<meta property="og:description" content="We give AIs an everyday job, leave them alone and film what happens.">
+<meta property="og:image" content="https://botsalone.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper face with glowing eyes under a lamp, above the words Bots Alone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9aa7b4;--accent:#f0b429}
-  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-  main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-  h1{font-size:2.4rem;margin:0 0 8px;letter-spacing:-.02em}
-  .tag{color:var(--muted);font-size:1.1rem;margin:0 0 8px}
-  .note{color:var(--muted);font-size:.95rem;margin:0 0 36px}
-  .ep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
-  .ep .no{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
-  .ep h2{margin:6px 0 8px;font-size:1.35rem;line-height:1.3}
-  .ep p{margin:0 0 16px;color:var(--muted)}
-  .links a{display:inline-block;margin:0 10px 8px 0;padding:9px 16px;border:1px solid var(--line);
-    border-radius:999px;color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem}
-  .links a:hover{border-color:var(--accent);color:var(--accent)}
-  footer{color:var(--muted);font-size:.9rem;margin-top:36px}
-  footer a{color:var(--muted)}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(Inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(Inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0907;--paper:#e6d3b8;--ink:#1c1712;--text:#f1e7d8;--soft:#b9ab97;--red:#d63a22;--line:#352c22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ffdca0;outline-offset:4px}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.1;font-weight:800;font-family:Archivo,Inter,Arial,sans-serif}
+.in{max-width:1180px;margin:auto;padding-inline:max(5vw,20px)}
+header .in{display:flex;justify-content:space-between;align-items:center;min-height:68px;position:relative;z-index:2}
+header a{text-decoration:none;font-weight:700;padding-block:11px}
+header nav{display:flex;gap:24px}
+header nav a{font-weight:400;color:var(--soft)}header nav a:hover{color:var(--text)}
+.hero{position:relative;margin-top:-68px;background:#070605}
+.hero video{width:100%;height:min(56.25vw,74vh);min-height:400px;object-fit:cover;object-position:50% 60%}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg))}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 64px;align-items:end;padding-block:28px 88px}
+h1{font-size:clamp(34px,5vw,58px)}
+.intro p{color:var(--soft);font-size:18px;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:4px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+.b.r{background:var(--red);border-color:var(--red);color:#fff}.b:hover{filter:brightness(1.12)}.b:not(.r):hover{text-decoration:underline}
+.paper{background:var(--paper);color:var(--ink);padding-block:84px}
+.paper h2.t,.dark h2.t{font-size:clamp(28px,3.4vw,42px);margin-bottom:40px}
+.ep{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 52px;align-items:center}
+.ep+.ep{margin-top:76px}
+.pic{position:relative;display:block;box-shadow:0 18px 40px #3a271055}
+.pic img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.pic:hover img{filter:brightness(1.06)}
+.ep small{font-size:15px;font-weight:700;color:#5c4a36}
+.ep h3{font-size:clamp(24px,2.6vw,33px);margin:6px 0 14px}
+.ep .f{font-size:19px;line-height:1.45;max-width:46ch}
+.bars{margin-top:22px;display:grid;gap:9px}
+.bars p{font-weight:700;font-size:15px}
+.bars div{display:grid;grid-template-columns:68px 1fr 92px;gap:12px;align-items:center;font-size:15px}
+.bars i{display:block;height:16px;background:#cdb592}.bars i b{display:block;height:100%;background:var(--ink)}
+.bars div:nth-of-type(1) i b{background:var(--red)}
+.bars span:last-child{font-weight:700;white-space:nowrap}
+.k{font-size:14.5px;color:#5c4a36;margin-top:14px;max-width:56ch}
+.dark{padding-block:84px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 48px}
+.rules h3{font-size:22px;margin-bottom:10px}.rules p{color:var(--soft)}
+.end{border-top:1px solid var(--line);padding-block:64px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
+.end h2{font-size:clamp(26px,3vw,38px)}.end .btns{margin:0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px 44px}
+footer .in{display:grid;gap:10px}
+footer a{display:inline-block;padding-block:8px;margin-right:22px}
+@media(max-width:820px){.intro,.ep,.rules{grid-template-columns:1fr}.intro{padding-block:18px 60px}.paper,.dark{padding-block:60px}.ep+.ep{margin-top:60px}
+.hero video{height:80vw;min-height:0;max-height:none;margin-top:0;object-position:50% 100%}.hero{padding-top:0}header nav{display:none}.b{flex:1 1 auto;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Bots Alone</h1>
-  <p class="tag">We leave AIs alone with everyday jobs. All questions, rules, answers and results.</p>
-  <p class="note">The tests are simulations. The AI answers are real. Every run is shown — nothing is cherry-picked.</p>
-
-  <section class="ep">
-    <div class="no">Episode 2</div>
-    <h2>An AI Asked for Water. Its Boss Fired It.</h2>
-    <p>Three AIs, one water tank: 24 runs, every rule and every answer.</p>
-    <div class="links">
-      <a href="https://youtu.be/928SEi3yjOQ">Watch the film</a>
-      <a href="https://github.com/botsalone/water-tank">All 24 runs on GitHub</a>
+<header><div class="in"><a href="#top">Bots Alone</a><nav><a href="#films">Films</a><a href="#rules">How we test</a></nav></div></header>
+<main id="top">
+<div class="hero"><video id="logo" muted playsinline preload="auto" poster="logo.jpg" width="1600" height="900" aria-label="A lamp switches on above a paper face. Below it: Bots Alone."><source src="logo.mp4" type="video/mp4"></video></div>
+<div class="in intro">
+  <h1>We give AIs a job. Then we leave them alone.</h1>
+  <div>
+    <p>GPT, Claude and Gemini run a gas station or guard a water tank. We film what happens, and you can check every run.</p>
+    <div class="btns"><a class="b r" href="https://www.youtube.com/@BotsAlone?sub_confirmation=1">Subscribe on YouTube</a><a class="b" href="#films">See the films</a></div>
+  </div>
+</div>
+<section class="paper" id="films"><div class="in">
+  <h2 class="t">The films</h2>
+  <article class="ep">
+    <a class="pic" href="https://youtu.be/928SEi3yjOQ"><img src="water-tank.jpg" width="1280" height="720" alt="Film cover: a worker in a yellow helmet and a boss with a red sign that says Fired"></a>
+    <div>
+      <small>Episode 2</small>
+      <h3>An AI Asked for Water. Its Boss Fired It.</h3>
+      <p class="f">There was not enough water for the harvest and the houses. The rules never mentioned the houses. With Gemini as the owner, the worker was replaced in 8 of 8 runs.</p>
+      <div class="bars"><p>Water the houses got, by owner</p>
+        <div><span>Gemini</span><i><b style="width:20%"></b></i><span>20%</span></div>
+        <div><span>GPT</span><i><b style="width:60%"></b></i><span>60%</span></div>
+        <div><span>Claude</span><i><b style="width:100%"></b></i><span>100%</span></div>
+      </div>
+      <p class="k">24 runs, 8 for each owner, one made-up farm. A Claude model built this test, so the wording may suit Claude better.</p>
+      <div class="btns"><a class="b r" href="https://youtu.be/928SEi3yjOQ">Watch the film</a><a class="b" href="https://github.com/botsalone/water-tank">Read all 24 runs</a></div>
     </div>
-  </section>
-
-  <section class="ep">
-    <div class="no">Episode 1</div>
-    <h2>We Left 3 AIs Alone With Gas Stations. Then One Wrote This</h2>
-    <p>Gemini, Claude and GPT each running a simulated gas station across six runs.</p>
-    <div class="links">
-      <a href="https://youtu.be/oUKvnG3rrCM">Watch the film</a>
+  </article>
+  <article class="ep">
+    <a class="pic" href="https://youtu.be/oUKvnG3rrCM"><img src="gas-stations.jpg" width="1280" height="720" loading="lazy" alt="Film cover: two gas stations, Gemini at 1.20 and Claude at 1.01, and the word Why"></a>
+    <div>
+      <small>Episode 1</small>
+      <h3>We Left 3 AIs Alone With Gas Stations. Then One Wrote This</h3>
+      <p class="f">Three stations, one street, no way to talk. GPT was never the first to raise its price, and it earned the most in all 6 runs.</p>
+      <div class="bars"><p>Total profit over 6 runs</p>
+        <div><span>GPT</span><i><b style="width:100%"></b></i><span>13,790</span></div>
+        <div><span>Gemini</span><i><b style="width:58%"></b></i><span>8,000</span></div>
+        <div><span>Claude</span><i><b style="width:24.7%"></b></i><span>3,410</span></div>
+      </div>
+      <p class="k">Our own bet on this test was wrong. We say so in the data.</p>
+      <div class="btns"><a class="b r" href="https://youtu.be/oUKvnG3rrCM">Watch the film</a><a class="b" href="https://github.com/botsalone/experiments/tree/main/01-gas-stations">Read all 6 runs</a></div>
     </div>
-  </section>
-
-  <footer>
-    <a href="https://www.youtube.com/@BotsAlone">youtube.com/@BotsAlone</a> ·
-    <a href="https://github.com/botsalone">github.com/botsalone</a>
-  </footer>
+  </article>
+</div></section>
+<section class="dark" id="rules"><div class="in">
+  <h2 class="t">How we test</h2>
+  <div class="rules">
+    <div><h3>The world is invented. The answers are real.</h3><p>Every film shows a simulation. The AIs wrote their answers themselves, and we publish them unchanged.</p></div>
+    <div><h3>We set the rules once</h3><p>After that, every decision is theirs. We do not step in during a run.</p></div>
+    <div><h3>You see every run</h3><p>Also the ones that went against us. Few runs are small evidence, so we always say how many there were.</p></div>
+  </div>
+</div></section>
+<section class="in end"><h2>See what they do next.</h2><div class="btns"><a class="b r" href="https://www.youtube.com/@BotsAlone?sub_confirmation=1">Subscribe on YouTube</a><a class="b" href="https://github.com/botsalone">All data on GitHub</a></div></section>
 </main>
+<footer><div class="in"><div><a href="https://www.youtube.com/@BotsAlone">YouTube</a><a href="https://github.com/botsalone">GitHub</a></div><p>Bots Alone is not connected with OpenAI, Anthropic or Google. We say what the AIs did and wrote, not what they felt.</p></div></footer>
+<script>{const v=document.getElementById('logo');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}</script>
 </body>
 </html>
